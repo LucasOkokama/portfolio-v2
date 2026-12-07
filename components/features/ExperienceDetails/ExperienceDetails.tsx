@@ -2,6 +2,7 @@ import { Container } from '@/components/layouts/Container/Container';
 import { BadgeTag } from '@/components/ui/BadgeTag/BadgeTag';
 import { ExternalLink } from '@/components/ui/ExternalLink/ExternalLink';
 import { IconBulletList } from '@/components/ui/IconBulletList/IconBulletList';
+import { Modal } from '@/components/ui/Modal/Modal';
 import { ModalFooter } from '@/components/ui/ModalFooter/ModalFooter';
 import { ModalHeader } from '@/components/ui/ModalHeader/ModalHeader';
 import { Text } from '@/components/ui/Text/Text';
@@ -26,7 +27,6 @@ import type {
   IExperienceType,
 } from '@/schemas/zod/journey.schema';
 import { useTranslations } from 'next-intl';
-import { Dialog } from 'radix-ui';
 import { ExperienceDateRange } from '../ExperienceCard/ExperienceCard';
 
 const SIZE = 12;
@@ -180,234 +180,206 @@ export function ExperienceDetails({
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay
-          className={cn(
-            'z-20',
-            'fixed inset-0',
-            'backdrop-blur-xs',
-            'bg-black/15 dark:bg-black/20',
+    <Modal
+      open={open}
+      onOpenChange={onOpenChange}
+      className="max-w-4xl"
+      header={
+        <ModalHeader
+          leftElement={
+            <>
+              <BadgeTag
+                label={`${experienceIndex + 1}`}
+                variant="new"
+                className="font-roboto-mono font-bold"
+              />
+              <BadgeTag
+                label={localize(
+                  experienceTypeTitle[experienceType],
+                  locale,
+                ).toUpperCase()}
+                variant="information"
+                className="font-semibold tracking-wider"
+              />
+            </>
+          }
+          title={tExperienceDetails('title')}
+          onPrevious={onPrevious}
+          onNext={onNext}
+          onClose={() => onOpenChange(false)}
+          isNavigationDisabled={isNavigationDisabled}
+        />
+      }
+      footer={
+        <ModalFooter
+          shiftArrowShortcutLabel={tExperienceDetails('experience')}
+        />
+      }
+    >
+      <div className={cn('flex flex-col gap-3', 'p-4', 'overflow-y-auto')}>
+        <div className={cn('grid grid-cols-2 gap-3')}>
+          <ExperienceInfoCard
+            title={tExperienceDetails('location')}
+            icon={<uiIcons.pin width={SIZE} height={SIZE} />}
+            value={
+              <Text
+                text={experience?.location ?? EMPTY_VALUE}
+                className={cn('text-neutral-800 dark:text-neutral-200')}
+              />
+            }
+          />
+
+          {experienceType && (
+            <ExperienceInfoCard
+              title={localize(
+                experienceParticipationModeTitle[experienceType],
+                locale,
+              )}
+              icon={<uiIcons.user width={SIZE} height={SIZE} />}
+              value={
+                <Text
+                  text={
+                    experience?.participationMode
+                      ? localize(
+                          experienceParticipationModeLabels[
+                            experience.participationMode
+                          ],
+                          locale,
+                        )
+                      : EMPTY_VALUE
+                  }
+                  className={cn('text-neutral-800 dark:text-neutral-200')}
+                />
+              }
+            />
           )}
+
+          <ExperienceInfoCard
+            title={tExperienceDetails('period')}
+            icon={<uiIcons.calendar width={SIZE} height={SIZE} />}
+            value={
+              lastTimelineItem && firstTimelineItem ? (
+                <ExperienceDateRange
+                  startDate={lastTimelineItem.startDate}
+                  endDate={firstTimelineItem.endDate}
+                  locale={locale}
+                  isUppercase
+                />
+              ) : (
+                EMPTY_VALUE
+              )
+            }
+          />
+
+          <ExperienceInfoCard
+            title={tExperienceDetails('duration')}
+            icon={<uiIcons.clock width={SIZE} height={SIZE} />}
+            value={
+              <Text
+                text={
+                  lastTimelineItem && firstTimelineItem
+                    ? formatDateInterval(
+                        lastTimelineItem.startDate,
+                        firstTimelineItem.endDate ?? new Date(),
+                        locale,
+                      )
+                    : EMPTY_VALUE
+                }
+                className={cn('text-neutral-800 dark:text-neutral-200')}
+              />
+            }
+          />
+
+          <ExperienceInfoCard
+            title={tExperienceDetails('linkedin')}
+            icon={<logosIcons.linkedin width={SIZE} height={SIZE} />}
+            value={
+              experience?.linkedInUrl ? (
+                <ExternalLink href={experience.linkedInUrl}>
+                  {formatUrl(experience.linkedInUrl)}
+                </ExternalLink>
+              ) : (
+                EMPTY_VALUE
+              )
+            }
+          />
+
+          <ExperienceInfoCard
+            title={tExperienceDetails('website')}
+            icon={<uiIcons.globe width={SIZE} height={SIZE} />}
+            value={
+              experience?.websiteUrl ? (
+                <ExternalLink href={experience.websiteUrl}>
+                  {formatUrl(experience.websiteUrl)}
+                </ExternalLink>
+              ) : (
+                EMPTY_VALUE
+              )
+            }
+          />
+
+          {experience?.additionalInformations.map((item, index) => (
+            <ExperienceInfoCard
+              key={index}
+              title={localize(item.title, locale)}
+              value={
+                <Text
+                  text={item.value ?? EMPTY_VALUE}
+                  className={cn('text-neutral-800 dark:text-neutral-200')}
+                />
+              }
+            />
+          ))}
+        </div>
+
+        <ExperienceInfoCard
+          title={tExperienceDetails('description')}
+          icon={<uiIcons.alignLeft width={SIZE} height={SIZE} />}
+          value={
+            <Text
+              text={
+                experience?.description
+                  ? localize(experience?.description, locale)
+                  : EMPTY_VALUE
+              }
+              className={cn('text-neutral-800 dark:text-neutral-200')}
+            />
+          }
         />
 
-        <Dialog.Content
-          className={cn(
-            'z-25',
-            'fixed top-1/2 left-1/2',
-            '-translate-x-1/2 -translate-y-1/2',
-            'w-[calc(100vw-4rem)] max-w-4xl',
-            'h-200 max-h-[calc(100dvh-4rem)]',
-            'flex flex-col',
-            'overflow-hidden',
-          )}
-        >
-          <Container className={cn('h-full', 'p-0')}>
-            <div className={cn('h-full w-full', 'flex flex-col')}>
-              <ModalHeader
-                leftElement={
-                  <>
-                    <BadgeTag
-                      label={`${experienceIndex + 1}`}
-                      variant="new"
-                      className="font-roboto-mono font-bold"
-                    />
-
-                    <BadgeTag
-                      label={localize(
-                        experienceTypeTitle[experienceType],
-                        locale,
-                      ).toUpperCase()}
-                      variant="information"
-                      className="font-semibold tracking-wider"
-                    />
-                  </>
-                }
-                title={tExperienceDetails('title')}
-                onPrevious={onPrevious}
-                onNext={onNext}
-                onClose={() => onOpenChange(false)}
-                isNavigationDisabled={isNavigationDisabled}
-              />
-
-              <div
-                className={cn('flex flex-col gap-3', 'p-4', 'overflow-y-auto')}
-              >
-                <div className={cn('grid grid-cols-2 gap-3')}>
-                  <ExperienceInfoCard
-                    title={tExperienceDetails('location')}
-                    icon={<uiIcons.pin width={SIZE} height={SIZE} />}
-                    value={
-                      <Text
-                        text={experience?.location ?? EMPTY_VALUE}
-                        className={cn('text-neutral-800 dark:text-neutral-200')}
-                      />
-                    }
+        <ExperienceInfoCard
+          title={tExperienceDetails('technologies')}
+          icon={<uiIcons.stack width={SIZE} height={SIZE} />}
+          value={
+            experience?.technologies?.length ? (
+              <div className={cn('flex flex-wrap gap-2', 'mt-2')}>
+                {experience.technologies.map(item => (
+                  <BadgeTag
+                    key={item.label}
+                    label={item.label}
+                    icon={item.icon}
                   />
-
-                  {experienceType && (
-                    <ExperienceInfoCard
-                      title={localize(
-                        experienceParticipationModeTitle[experienceType],
-                        locale,
-                      )}
-                      icon={<uiIcons.user width={SIZE} height={SIZE} />}
-                      value={
-                        <Text
-                          text={
-                            experience?.participationMode
-                              ? localize(
-                                  experienceParticipationModeLabels[
-                                    experience.participationMode
-                                  ],
-                                  locale,
-                                )
-                              : EMPTY_VALUE
-                          }
-                          className={cn(
-                            'text-neutral-800 dark:text-neutral-200',
-                          )}
-                        />
-                      }
-                    />
-                  )}
-
-                  <ExperienceInfoCard
-                    title={tExperienceDetails('period')}
-                    icon={<uiIcons.calendar width={SIZE} height={SIZE} />}
-                    value={
-                      lastTimelineItem && firstTimelineItem ? (
-                        <ExperienceDateRange
-                          startDate={lastTimelineItem.startDate}
-                          endDate={firstTimelineItem.endDate}
-                          locale={locale}
-                          isUppercase
-                        />
-                      ) : (
-                        EMPTY_VALUE
-                      )
-                    }
-                  />
-
-                  <ExperienceInfoCard
-                    title={tExperienceDetails('duration')}
-                    icon={<uiIcons.clock width={SIZE} height={SIZE} />}
-                    value={
-                      <Text
-                        text={
-                          lastTimelineItem && firstTimelineItem
-                            ? formatDateInterval(
-                                lastTimelineItem.startDate,
-                                firstTimelineItem.endDate ?? new Date(),
-                                locale,
-                              )
-                            : EMPTY_VALUE
-                        }
-                        className={cn('text-neutral-800 dark:text-neutral-200')}
-                      />
-                    }
-                  />
-
-                  <ExperienceInfoCard
-                    title={tExperienceDetails('linkedin')}
-                    icon={<logosIcons.linkedin width={SIZE} height={SIZE} />}
-                    value={
-                      experience?.linkedInUrl ? (
-                        <ExternalLink href={experience.linkedInUrl}>
-                          {formatUrl(experience.linkedInUrl)}
-                        </ExternalLink>
-                      ) : (
-                        EMPTY_VALUE
-                      )
-                    }
-                  />
-
-                  <ExperienceInfoCard
-                    title={tExperienceDetails('website')}
-                    icon={<uiIcons.globe width={SIZE} height={SIZE} />}
-                    value={
-                      experience?.websiteUrl ? (
-                        <ExternalLink href={experience.websiteUrl}>
-                          {formatUrl(experience.websiteUrl)}
-                        </ExternalLink>
-                      ) : (
-                        EMPTY_VALUE
-                      )
-                    }
-                  />
-
-                  {experience?.additionalInformations.map((item, index) => (
-                    <ExperienceInfoCard
-                      key={index}
-                      title={localize(item.title, locale)}
-                      value={
-                        <Text
-                          text={item.value ?? EMPTY_VALUE}
-                          className={cn(
-                            'text-neutral-800 dark:text-neutral-200',
-                          )}
-                        />
-                      }
-                    />
-                  ))}
-                </div>
-                <ExperienceInfoCard
-                  title={tExperienceDetails('description')}
-                  icon={<uiIcons.alignLeft width={SIZE} height={SIZE} />}
-                  value={
-                    <Text
-                      text={
-                        experience?.description
-                          ? localize(experience?.description, locale)
-                          : EMPTY_VALUE
-                      }
-                      className={cn('text-neutral-800 dark:text-neutral-200')}
-                    />
-                  }
-                />
-                <ExperienceInfoCard
-                  title={tExperienceDetails('technologies')}
-                  icon={<uiIcons.stack width={SIZE} height={SIZE} />}
-                  value={
-                    experience?.technologies?.length ? (
-                      <div className={cn('flex flex-wrap gap-2', 'mt-2')}>
-                        {experience.technologies.map(item => (
-                          <BadgeTag
-                            key={item.label}
-                            label={item.label}
-                            icon={item.icon}
-                          />
-                        ))}
-                      </div>
-                    ) : (
-                      EMPTY_VALUE
-                    )
-                  }
-                />
-                {experienceType && experience?.experienceTimeline && (
-                  <ExperienceInfoCard
-                    title={localize(
-                      experienceTimelineTitle[experienceType],
-                      locale,
-                    )}
-                    icon={<uiIcons.check width={SIZE} height={SIZE} />}
-                    value={
-                      <ExperienceTimeline
-                        items={experience.experienceTimeline}
-                        locale={locale}
-                      />
-                    }
-                  />
-                )}
+                ))}
               </div>
+            ) : (
+              EMPTY_VALUE
+            )
+          }
+        />
 
-              <ModalFooter
-                shiftArrowShortcutLabel={tExperienceDetails('experience')}
+        {experienceType && experience?.experienceTimeline && (
+          <ExperienceInfoCard
+            title={localize(experienceTimelineTitle[experienceType], locale)}
+            icon={<uiIcons.check width={SIZE} height={SIZE} />}
+            value={
+              <ExperienceTimeline
+                items={experience.experienceTimeline}
+                locale={locale}
               />
-            </div>
-          </Container>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+            }
+          />
+        )}
+      </div>
+    </Modal>
   );
 }

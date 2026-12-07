@@ -1,7 +1,6 @@
 'use client';
 
 import { AsyncRenderLabel } from '@/components/layouts/AsyncRenderLabel/AsyncRenderLabel';
-import { Container } from '@/components/layouts/Container/Container';
 import { SkeletonGeneric } from '@/components/layouts/SkeletonGeneric/SkeletonGeneric';
 import { BadgeStatus } from '@/components/ui/BadgeStatus/BadgeStatus';
 import { BadgeTag } from '@/components/ui/BadgeTag/BadgeTag';
@@ -9,6 +8,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink/ButtonLink';
 import { ButtonRetry } from '@/components/ui/ButtonRetry/ButtonRetry';
 import { IconBulletList } from '@/components/ui/IconBulletList/IconBulletList';
 import { ImageCarousel } from '@/components/ui/ImageCarousel/ImageCarousel';
+import { Modal } from '@/components/ui/Modal/Modal';
 import { ModalFooter } from '@/components/ui/ModalFooter/ModalFooter';
 import { ModalHeader } from '@/components/ui/ModalHeader/ModalHeader';
 import { Text } from '@/components/ui/Text/Text';
@@ -77,388 +77,341 @@ export function ProjectDetails({
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Overlay
+    <Modal
+      open={open}
+      onOpenChange={onOpenChange}
+      header={
+        <ModalHeader
+          leftElement={
+            <>
+              <BadgeTag
+                label={`${projectIndex + 1}`}
+                variant="new"
+                className="font-roboto-mono font-bold"
+              />
+
+              <BadgeTag
+                label={localize(
+                  projectCategoryLabels[project.metadata.category],
+                  locale,
+                ).toUpperCase()}
+                variant="information"
+                className="font-semibold tracking-wider"
+              />
+
+              <BadgeTag
+                label={localize(
+                  projectScopeLabels[project.metadata.scope],
+                  locale,
+                ).toUpperCase()}
+                variant="featured"
+                className="font-semibold tracking-wider"
+              />
+            </>
+          }
+          title={tProjectDetails('title')}
+          onPrevious={onPrevious}
+          onNext={onNext}
+          onClose={() => onOpenChange(false)}
+          isNavigationDisabled={isNavigationDisabled}
+        />
+      }
+      footer={
+        <ModalFooter
+          arrowShortcutLabel={tProjectDetails('gallery')}
+          shiftArrowShortcutLabel={tProjectDetails('project')}
+        />
+      }
+    >
+      <div
+        className={cn(
+          'grid min-h-0 flex-1',
+          'grid-cols-[minmax(0,1fr)_2px_minmax(0,1fr)]',
+          'grid-rows-[minmax(0,1fr)]',
+        )}
+      >
+        <div className={cn('flex flex-col gap-8', 'p-6', 'overflow-y-auto')}>
+          <ImageCarousel slides={project.screenshots} />
+
+          <div className={cn('flex flex-col gap-3')}>
+            <Title
+              text={tProjectDetails('metadata').toUpperCase()}
+              type="subTitle"
+              className={cn('text-neutral-600 dark:text-neutral-400')}
+              rightElement={
+                <ButtonRetry
+                  message={message}
+                  loading={githubFetching}
+                  onRetry={() => void refetchGitHub()}
+                />
+              }
+            />
+
+            <div className={cn('font-roboto-mono flex flex-wrap gap-2.5')}>
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  prefix: `${tProjectDetails('githubRepository.created')}:`,
+                  value: githubData?.createdAt
+                    ? formatDateLong(githubData.createdAt, locale)
+                    : undefined,
+                  skeleton: <SkeletonGeneric className="h-4 w-16" />,
+                })}
+                icon="calendar"
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  prefix: `${tProjectDetails('githubRepository.updated')}:`,
+                  value: githubData?.pushedAt
+                    ? formatDateLong(githubData.pushedAt, locale)
+                    : undefined,
+                  skeleton: <SkeletonGeneric className="h-4 w-16" />,
+                })}
+                icon="pencil"
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  prefix: `${tProjectDetails(
+                    'githubRepository.latestRelease',
+                  )}:`,
+                  value: githubData?.latestRelease?.tagName,
+                })}
+                icon="label"
+                {...(githubData?.latestRelease?.url && {
+                  externalLink: githubData.latestRelease.url,
+                })}
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  value: githubData?.latestCommit?.sha.slice(0, 7),
+                  prefix: `${tProjectDetails(
+                    'githubRepository.latestCommit',
+                  )}:`,
+                  skeleton: <SkeletonGeneric className="h-4 w-12" />,
+                })}
+                icon="hash"
+                {...(githubData?.latestCommit?.url && {
+                  externalLink: githubData.latestCommit.url,
+                })}
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  value:
+                    githubData?.commits !== undefined
+                      ? formatNumberCompact(githubData.commits, locale)
+                      : undefined,
+                  suffix: tProjectDetails('githubRepository.commits'),
+                  skeleton: <SkeletonGeneric className="h-4 w-6" />,
+                })}
+                icon="gitBranch"
+                {...(githubData?.htmlUrl &&
+                  githubData.defaultBranch && {
+                    externalLink: `${githubData.htmlUrl}/commits/${githubData.defaultBranch}`,
+                  })}
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  value:
+                    githubData?.stars !== undefined
+                      ? formatNumberCompact(githubData.stars, locale)
+                      : undefined,
+                  suffix: tProjectDetails('githubRepository.stars'),
+                  skeleton: <SkeletonGeneric className="h-4 w-6" />,
+                })}
+                icon="star"
+                {...(githubData?.htmlUrl && {
+                  externalLink: `${githubData.htmlUrl}/stargazers`,
+                })}
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  value:
+                    githubData?.forks !== undefined
+                      ? formatNumberCompact(githubData.forks, locale)
+                      : undefined,
+                  suffix: tProjectDetails('githubRepository.forks'),
+                  skeleton: <SkeletonGeneric className="h-4 w-6" />,
+                })}
+                icon="gitBranch"
+                {...(githubData?.htmlUrl && {
+                  externalLink: `${githubData.htmlUrl}/forks`,
+                })}
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+
+              <BadgeTag
+                label={AsyncRenderLabel({
+                  loading: githubFetching,
+                  error: githubError,
+                  prefix: `${tProjectDetails('githubRepository.license')}:`,
+                  value: githubData?.license?.spdx_id,
+                  skeleton: <SkeletonGeneric className="h-4 w-6" />,
+                })}
+                icon="copyright"
+                {...(githubData?.license?.url && {
+                  externalLink: githubData.license.url,
+                })}
+                className="py-1.75"
+                classNameIcon="text-amber-500 dark:text-amber-400"
+                classNameLabel="text-[11px]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
           className={cn(
-            'z-20',
-            'fixed inset-0',
-            'backdrop-blur-xs',
-            'bg-black/15 dark:bg-black/20',
+            'h-[94%]',
+            'self-center',
+            'rounded-full',
+            'bg-neutral-200/70 dark:bg-neutral-800/70',
           )}
         />
 
-        <Dialog.Content
-          className={cn(
-            'z-25',
-            'fixed top-1/2 left-1/2',
-            '-translate-x-1/2 -translate-y-1/2',
-            'w-[calc(100vw-4rem)] max-w-7xl',
-            'h-200 max-h-[calc(100dvh-4rem)]',
-            'flex flex-col',
-            'overflow-hidden',
-          )}
-        >
-          <Container className={cn('h-full', 'p-0')}>
-            <div className={cn('h-full w-full', 'flex flex-col')}>
-              <ModalHeader
-                leftElement={
-                  <>
-                    <BadgeTag
-                      label={`${projectIndex + 1}`}
-                      variant="new"
-                      className="font-roboto-mono font-bold"
-                    />
+        <div className={cn('flex flex-col gap-8', 'p-6', 'overflow-y-auto')}>
+          <div className={cn('flex flex-col gap-3')}>
+            <Dialog.Title asChild>
+              <div className={cn('flex items-center gap-4')}>
+                {ProjectLogo && <ProjectLogo className={cn('h-8 w-auto')} />}
 
-                    <BadgeTag
-                      label={localize(
-                        projectCategoryLabels[project.metadata.category],
-                        locale,
-                      ).toUpperCase()}
-                      variant="information"
-                      className="font-semibold tracking-wider"
-                    />
+                <Title text={localize(project.projectName, locale)} level={2} />
 
-                    <BadgeTag
-                      label={localize(
-                        projectScopeLabels[project.metadata.scope],
-                        locale,
-                      ).toUpperCase()}
-                      variant="featured"
-                      className="font-semibold tracking-wider"
-                    />
-                  </>
-                }
-                title={tProjectDetails('title')}
-                onPrevious={onPrevious}
-                onNext={onNext}
-                onClose={() => onOpenChange(false)}
-                isNavigationDisabled={isNavigationDisabled}
-              />
-
-              <div
-                className={cn(
-                  'grid min-h-0 flex-1',
-                  'grid-cols-[minmax(0,1fr)_2px_minmax(0,1fr)]',
-                  'grid-rows-[minmax(0,1fr)]',
-                )}
-              >
-                <div
-                  className={cn(
-                    'flex flex-col gap-8',
-                    'p-6',
-                    'overflow-y-auto',
+                <BadgeStatus
+                  label={localize(
+                    projectStatusLabels[project.metadata.status],
+                    locale,
                   )}
-                >
-                  <ImageCarousel slides={project.screenshots} />
-
-                  <div className={cn('flex flex-col gap-3')}>
-                    <Title
-                      text={tProjectDetails('metadata').toUpperCase()}
-                      type="subTitle"
-                      className={cn('text-neutral-600 dark:text-neutral-400')}
-                      rightElement={
-                        <ButtonRetry
-                          message={message}
-                          loading={githubFetching}
-                          onRetry={() => void refetchGitHub()}
-                        />
-                      }
-                    />
-
-                    <div
-                      className={cn('font-roboto-mono flex flex-wrap gap-2.5')}
-                    >
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          prefix: `${tProjectDetails('githubRepository.created')}:`,
-                          value: githubData?.createdAt
-                            ? formatDateLong(githubData.createdAt, locale)
-                            : undefined,
-                          skeleton: <SkeletonGeneric className="h-4 w-16" />,
-                        })}
-                        icon="calendar"
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          prefix: `${tProjectDetails('githubRepository.updated')}:`,
-                          value: githubData?.pushedAt
-                            ? formatDateLong(githubData.pushedAt, locale)
-                            : undefined,
-                          skeleton: <SkeletonGeneric className="h-4 w-16" />,
-                        })}
-                        icon="pencil"
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          prefix: `${tProjectDetails(
-                            'githubRepository.latestRelease',
-                          )}:`,
-                          value: githubData?.latestRelease?.tagName,
-                        })}
-                        icon="label"
-                        {...(githubData?.latestRelease?.url && {
-                          externalLink: githubData.latestRelease.url,
-                        })}
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          value: githubData?.latestCommit?.sha.slice(0, 7),
-                          prefix: `${tProjectDetails(
-                            'githubRepository.latestCommit',
-                          )}:`,
-                          skeleton: <SkeletonGeneric className="h-4 w-12" />,
-                        })}
-                        icon="hash"
-                        {...(githubData?.latestCommit?.url && {
-                          externalLink: githubData.latestCommit.url,
-                        })}
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          value:
-                            githubData?.commits !== undefined
-                              ? formatNumberCompact(githubData.commits, locale)
-                              : undefined,
-                          suffix: tProjectDetails('githubRepository.commits'),
-                          skeleton: <SkeletonGeneric className="h-4 w-6" />,
-                        })}
-                        icon="gitBranch"
-                        {...(githubData?.htmlUrl &&
-                          githubData.defaultBranch && {
-                            externalLink: `${githubData.htmlUrl}/commits/${githubData.defaultBranch}`,
-                          })}
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          value:
-                            githubData?.stars !== undefined
-                              ? formatNumberCompact(githubData.stars, locale)
-                              : undefined,
-                          suffix: tProjectDetails('githubRepository.stars'),
-                          skeleton: <SkeletonGeneric className="h-4 w-6" />,
-                        })}
-                        icon="star"
-                        {...(githubData?.htmlUrl && {
-                          externalLink: `${githubData.htmlUrl}/stargazers`,
-                        })}
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          value:
-                            githubData?.forks !== undefined
-                              ? formatNumberCompact(githubData.forks, locale)
-                              : undefined,
-                          suffix: tProjectDetails('githubRepository.forks'),
-                          skeleton: <SkeletonGeneric className="h-4 w-6" />,
-                        })}
-                        icon="gitBranch"
-                        {...(githubData?.htmlUrl && {
-                          externalLink: `${githubData.htmlUrl}/forks`,
-                        })}
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-
-                      <BadgeTag
-                        label={AsyncRenderLabel({
-                          loading: githubFetching,
-                          error: githubError,
-                          prefix: `${tProjectDetails(
-                            'githubRepository.license',
-                          )}:`,
-                          value: githubData?.license?.spdx_id,
-                          skeleton: <SkeletonGeneric className="h-4 w-6" />,
-                        })}
-                        icon="copyright"
-                        {...(githubData?.license?.url && {
-                          externalLink: githubData.license.url,
-                        })}
-                        className="py-1.75"
-                        classNameIcon="text-amber-500 dark:text-amber-400"
-                        classNameLabel="text-[11px]"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  className={cn(
-                    'h-[94%]',
-                    'self-center',
-                    'rounded-full',
-                    'bg-neutral-200/70 dark:bg-neutral-800/70',
-                  )}
+                  variant={projectStatusVariants[project.metadata.status]}
+                  indicatorVariant={
+                    project.metadata.status === 'active' ? 'success' : undefined
+                  }
                 />
-
-                <div
-                  className={cn(
-                    'flex flex-col gap-8',
-                    'p-6',
-                    'overflow-y-auto',
-                  )}
-                >
-                  <div className={cn('flex flex-col gap-3')}>
-                    <Dialog.Title asChild>
-                      <div className={cn('flex items-center gap-4')}>
-                        {ProjectLogo && (
-                          <ProjectLogo className={cn('h-8 w-auto')} />
-                        )}
-
-                        <Title
-                          text={localize(project.projectName, locale)}
-                          level={2}
-                        />
-
-                        <BadgeStatus
-                          label={localize(
-                            projectStatusLabels[project.metadata.status],
-                            locale,
-                          )}
-                          variant={
-                            projectStatusVariants[project.metadata.status]
-                          }
-                          indicatorVariant={
-                            project.metadata.status === 'active'
-                              ? 'success'
-                              : undefined
-                          }
-                        />
-                      </div>
-                    </Dialog.Title>
-
-                    <Dialog.Description asChild>
-                      <Text
-                        text={localize(project.description, locale)}
-                        className="text-neutral-700 dark:text-neutral-300"
-                      />
-                    </Dialog.Description>
-                  </div>
-
-                  <div className={cn('flex flex-col gap-3')}>
-                    <Title
-                      text={tProjectDetails('keyFeatures').toUpperCase()}
-                      type="subTitle"
-                      className={cn('text-neutral-600 dark:text-neutral-400')}
-                    />
-
-                    <div
-                      className={cn(
-                        'flex flex-wrap gap-2',
-                        'text-neutral-700 dark:text-neutral-300',
-                      )}
-                    >
-                      <IconBulletList
-                        items={localizeAll(project.keyFeatures, locale)}
-                      />
-                    </div>
-                  </div>
-
-                  <div className={cn('flex flex-col gap-3')}>
-                    <Title
-                      text={tProjectDetails('builtWith').toUpperCase()}
-                      type="subTitle"
-                      className={cn('text-neutral-600 dark:text-neutral-400')}
-                    />
-
-                    <div className={cn('flex flex-wrap gap-2')}>
-                      {project.technologies.map(item => (
-                        <BadgeTag
-                          key={item.label}
-                          label={item.label}
-                          icon={item.icon}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className={cn('flex flex-col gap-3')}>
-                    <Title
-                      text={tProjectDetails('links').toUpperCase()}
-                      type="subTitle"
-                      className={cn('text-neutral-600 dark:text-neutral-400')}
-                    />
-
-                    <div className={cn('flex gap-2')}>
-                      {project.links.repository && (
-                        <ButtonLink
-                          icon="github"
-                          text={tProjectCard('repo')}
-                          variant="neutral"
-                          iconClassName="size-4.5"
-                          href={project.links.repository}
-                        />
-                      )}
-
-                      {project.links.live && (
-                        <ButtonLink
-                          icon="externalLink"
-                          text={tProjectCard('live')}
-                          variant="primary"
-                          href={project.links.live}
-                        />
-                      )}
-
-                      {project.links.design && (
-                        <ButtonLink
-                          icon="brush"
-                          text={tProjectCard('design')}
-                          variant="secondary"
-                          href={project.links.design}
-                        />
-                      )}
-                    </div>
-                  </div>
-                </div>
               </div>
+            </Dialog.Title>
 
-              <ModalFooter
-                arrowShortcutLabel={tProjectDetails('gallery')}
-                shiftArrowShortcutLabel={tProjectDetails('project')}
+            <Dialog.Description asChild>
+              <Text
+                text={localize(project.description, locale)}
+                className="text-neutral-700 dark:text-neutral-300"
+              />
+            </Dialog.Description>
+          </div>
+
+          <div className={cn('flex flex-col gap-3')}>
+            <Title
+              text={tProjectDetails('keyFeatures').toUpperCase()}
+              type="subTitle"
+              className={cn('text-neutral-600 dark:text-neutral-400')}
+            />
+
+            <div
+              className={cn(
+                'flex flex-wrap gap-2',
+                'text-neutral-700 dark:text-neutral-300',
+              )}
+            >
+              <IconBulletList
+                items={localizeAll(project.keyFeatures, locale)}
               />
             </div>
-          </Container>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
+          </div>
+
+          <div className={cn('flex flex-col gap-3')}>
+            <Title
+              text={tProjectDetails('builtWith').toUpperCase()}
+              type="subTitle"
+              className={cn('text-neutral-600 dark:text-neutral-400')}
+            />
+
+            <div className={cn('flex flex-wrap gap-2')}>
+              {project.technologies.map(item => (
+                <BadgeTag
+                  key={item.label}
+                  label={item.label}
+                  icon={item.icon}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className={cn('flex flex-col gap-3')}>
+            <Title
+              text={tProjectDetails('links').toUpperCase()}
+              type="subTitle"
+              className={cn('text-neutral-600 dark:text-neutral-400')}
+            />
+
+            <div className={cn('flex gap-2')}>
+              {project.links.repository && (
+                <ButtonLink
+                  icon="github"
+                  text={tProjectCard('repo')}
+                  variant="neutral"
+                  iconClassName="size-4.5"
+                  href={project.links.repository}
+                />
+              )}
+
+              {project.links.live && (
+                <ButtonLink
+                  icon="externalLink"
+                  text={tProjectCard('live')}
+                  variant="primary"
+                  href={project.links.live}
+                />
+              )}
+
+              {project.links.design && (
+                <ButtonLink
+                  icon="brush"
+                  text={tProjectCard('design')}
+                  variant="secondary"
+                  href={project.links.design}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Modal>
   );
 }
