@@ -1,5 +1,6 @@
 import aboutMeData from '@/contents/aboutMe.json';
 import journeyAcademicData from '@/contents/journeyAcademic.json';
+import certificationsData from '@/contents/certifications.json';
 import journeyProfessionalData from '@/contents/journeyProfessional.json';
 import projectsData from '@/contents/projects.json';
 import technologiesData from '@/contents/technologies.json';
@@ -9,6 +10,7 @@ import { sectionProjectsSchema } from '@/schemas/zod/projects.schema';
 import { sectionTechnologySchema } from '@/schemas/zod/technologies.schema';
 import prettier from 'prettier';
 import { z } from 'zod';
+import { sectionCertificationsSchema } from '@/schemas/zod/certifications.schema';
 
 export const schemas = [
   {
@@ -52,6 +54,16 @@ export const schemas = [
       {
         filename: 'journeyProfessional.json',
         data: journeyProfessionalData,
+      },
+    ],
+  },
+  {
+    zodSchema: sectionCertificationsSchema,
+    jsonSchemaFilename: 'certifications.schema.json',
+    jsonContent: [
+      {
+        filename: 'certifications.json',
+        data: certificationsData,
       },
     ],
   },

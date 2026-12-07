@@ -1,0 +1,376 @@
+{
+  "$schema": "../schemas/json/certifications.schema.json",
+  "section": {
+    "title": {
+      "en": "Certifications",
+      "pt": "Certificados"
+    },
+    "command": ">_ openssl x509 -noout -dates"
+  },
+  "providers": [
+    {
+      "name": "Pearson",
+      "websiteUrl": "https://www.pearson.com",
+      "logoUrl": "/organizations/pearson.png",
+      "certifications": [
+        {
+          "credentialId": "94100450",
+          "title": {
+            "en": "Versant English Placement Test (VEPT)",
+            "pt": "Teste de Nivelamento de Inglês Versant (VEPT)"
+          },
+          "level": {
+            "en": "CEFR B2",
+            "pt": "CEFR B2"
+          },
+          "overview": {
+            "en": "English proficiency assessment with an overall CEFR B2 level and a GSE score of 60/90, evaluating speaking, listening, writing, and reading skills.",
+            "pt": "Avaliação de proficiência em inglês com nível geral B2 do CEFR e pontuação GSE de 60/90, avaliando as habilidades de conversação, compreensão auditiva, escrita e leitura."
+          },
+          "featured": true,
+          "featuredOrder": 1,
+          "description": {
+            "en": "Successfully completed the Versant English Placement Test, an English proficiency assessment developed by Pearson. Achieved an overall GSE score of 60/90, corresponding to CEFR B2+ (Upper-Intermediate). The assessment evaluated four language skills: Speaking (52/90), Listening (71/90), Writing (68/90), and Reading (52/90). Results demonstrate the ability to understand and communicate effectively in English across a variety of everyday and complex topics. Additional performance indicators included a typing speed of 39 words per minute with 95% accuracy.",
+            "pt": "Concluiu com sucesso o Versant English Placement Test, uma avaliação de proficiência em inglês desenvolvida pela Pearson. Alcançou uma pontuação geral GSE de 60/90, correspondente ao nível B2+ (Intermediário Superior) do CEFR. A avaliação contemplou quatro habilidades linguísticas: conversação (52/90), compreensão auditiva (71/90), escrita (68/90) e leitura (52/90). Os resultados demonstram capacidade de compreender e se comunicar efetivamente em inglês em diferentes situações cotidianas e assuntos complexos. Os indicadores adicionais de desempenho registraram velocidade de digitação de 39 palavras por minuto e precisão de 95%."
+          },
+          "issuerId": null,
+          "score": "GSE 60/90",
+          "earnedAt": "2023-06-24",
+          "expiresAt": null,
+          "credentialUrl": "https://hermes.ordinate.com/scorereport/report?z=94100450",
+          "skills": [
+            {
+              "en": "English Language Proficiency",
+              "pt": "Proficiência em Língua Inglesa"
+            },
+            {
+              "en": "Speaking",
+              "pt": "Conversação"
+            },
+            {
+              "en": "Listening Comprehension",
+              "pt": "Compreensão Auditiva"
+            },
+            {
+              "en": "Writing",
+              "pt": "Escrita"
+            },
+            {
+              "en": "Reading Comprehension",
+              "pt": "Compreensão de Leitura"
+            },
+            {
+              "en": "English Communication",
+              "pt": "Comunicação em Inglês"
+            }
+          ],
+          "gallery": [
+            {
+              "name": {
+                "pt": "Certificado",
+                "en": "Certificate"
+              },
+              "path": "/certificates/94100450-certificate.png"
+            },
+            {
+              "name": {
+                "pt": "Detalhes",
+                "en": "Details"
+              },
+              "path": "/certificates/94100450-details.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data Science Academy",
+      "websiteUrl": "https://www.datascienceacademy.com.br",
+      "logoUrl": "/organizations/dataScienceAcademy.png",
+      "certifications": [
+        {
+          "credentialId": "656a6631577a679465055ad7",
+          "title": {
+            "en": "Python Fundamentals for Data Analysis and Data Science",
+            "pt": "Fundamentos de Python para Análise de Dados e Data Science"
+          },
+          "level": {
+            "en": "Introductory Level",
+            "pt": "Nível Introdutório"
+          },
+          "overview": {
+            "en": "Introductory training in Python programming for Data Analysis and Data Science, completed with 24 hours of coursework and 100% achievement.",
+            "pt": "Formação introdutória em programação Python para Análise de Dados e Data Science, concluída com 24 horas de estudo e 100% de aproveitamento."
+          },
+          "featured": false,
+          "featuredOrder": null,
+          "description": {
+            "en": "Successfully completed the introductory-level online course in Python Fundamentals for Data Analysis and Data Science, offered by Data Science Academy. The training covered foundational concepts of Python programming in the context of data analysis and data science. Completed 24 hours of coursework with 100% achievement.",
+            "pt": "Concluiu com sucesso o curso on-line de Fundamentos de Linguagem Python para Análise de Dados e Data Science - Nível Introdutório, oferecido pela Data Science Academy. A formação abordou conceitos fundamentais da programação Python aplicados ao contexto de análise de dados e ciência de dados. Foram concluídas 24 horas de estudo, com 100% de aproveitamento."
+          },
+          "issuerId": null,
+          "score": "100%",
+          "earnedAt": "2023-12-01",
+          "expiresAt": null,
+          "credentialUrl": null,
+          "skills": [
+            {
+              "en": "Python Programming",
+              "pt": "Programação Python"
+            },
+            {
+              "en": "Data Analysis",
+              "pt": "Análise de Dados"
+            },
+            {
+              "en": "Data Science Fundamentals",
+              "pt": "Fundamentos de Ciência de Dados"
+            },
+            {
+              "en": "Programming Fundamentals",
+              "pt": "Fundamentos de Programação"
+            }
+          ],
+          "gallery": [
+            {
+              "name": {
+                "pt": "Certificado",
+                "en": "Certificate"
+              },
+              "path": "/certificates/656a6631577a679465055ad7-certificate.png"
+            }
+          ]
+        },
+        {
+          "credentialId": "6584a34b53470600710578d7",
+          "title": {
+            "en": "Python Fundamentals for Data Analysis and Data Science",
+            "pt": "Fundamentos de Linguagem Python para Análise de Dados e Data Science"
+          },
+          "level": {
+            "en": "Basic Level",
+            "pt": "Nível Básico"
+          },
+          "overview": {
+            "en": "Basic-level training in Python programming for Data Analysis and Data Science, completed with 48 hours of coursework and 100% achievement.",
+            "pt": "Formação básica em programação Python para Análise de Dados e Data Science, concluída com 48 horas de estudo e 100% de aproveitamento."
+          },
+          "featured": false,
+          "featuredOrder": null,
+          "description": {
+            "en": "Successfully completed the basic-level online course in Python Fundamentals for Data Analysis and Data Science, offered by Data Science Academy. This training represents the next stage in the Python learning path, building upon introductory programming concepts and expanding foundational knowledge for data analysis and data science applications. Completed 48 hours of coursework with 100% achievement.",
+            "pt": "Concluiu com sucesso o curso on-line de Fundamentos de Linguagem Python para Análise de Dados e Data Science - Nível Básico, oferecido pela Data Science Academy. Esta formação representa a etapa seguinte na trilha de aprendizado de Python, aprofundando os conceitos introdutórios de programação e ampliando os conhecimentos fundamentais para aplicações em análise de dados e ciência de dados. Foram concluídas 48 horas de estudo, com 100% de aproveitamento."
+          },
+          "issuerId": null,
+          "score": "100%",
+          "earnedAt": "2023-12-21",
+          "expiresAt": null,
+          "credentialUrl": null,
+          "skills": [
+            {
+              "en": "Python Programming",
+              "pt": "Programação Python"
+            },
+            {
+              "en": "Data Analysis",
+              "pt": "Análise de Dados"
+            },
+            {
+              "en": "Data Science Fundamentals",
+              "pt": "Fundamentos de Ciência de Dados"
+            },
+            {
+              "en": "Programming Logic",
+              "pt": "Lógica de Programação"
+            }
+          ],
+          "gallery": [
+            {
+              "name": {
+                "pt": "Certificado",
+                "en": "Certificate"
+              },
+              "path": "/certificates/6584a34b53470600710578d7-certificate.png"
+            }
+          ]
+        },
+        {
+          "credentialId": "658c8a0909a06bebdd095099",
+          "title": {
+            "en": "Python Fundamentals for Data Analysis and Data Science",
+            "pt": "Fundamentos de Linguagem Python para Análise de Dados e Data Science"
+          },
+          "level": {
+            "en": "Intermediate Level",
+            "pt": "Nível Intermediário"
+          },
+          "overview": {
+            "en": "Intermediate-level training in Python programming for Data Analysis and Data Science, completed with 72 hours of coursework and 97% achievement.",
+            "pt": "Formação intermediária em programação Python para Análise de Dados e Data Science, concluída com 72 horas de estudo e 97% de aproveitamento."
+          },
+          "featured": true,
+          "featuredOrder": 2,
+          "description": {
+            "en": "Successfully completed the intermediate-level online course in Python Fundamentals for Data Analysis and Data Science, offered by Data Science Academy. This training advances the Python learning path, building upon introductory and basic programming knowledge to develop further proficiency in Python for data analysis and data science applications. Completed 72 hours of coursework with 97% achievement.",
+            "pt": "Concluiu com sucesso o curso on-line de Fundamentos de Linguagem Python para Análise de Dados e Data Science - Nível Intermediário, oferecido pela Data Science Academy. Esta formação aprofunda a trilha de aprendizado de Python, partindo dos conhecimentos introdutórios e básicos de programação para desenvolver maior domínio da linguagem em aplicações de análise de dados e ciência de dados. Foram concluídas 72 horas de estudo, com 97% de aproveitamento."
+          },
+          "issuerId": null,
+          "score": "97%",
+          "earnedAt": "2023-12-27",
+          "expiresAt": null,
+          "credentialUrl": null,
+          "skills": [
+            {
+              "en": "Python Programming",
+              "pt": "Programação Python"
+            },
+            {
+              "en": "Data Analysis",
+              "pt": "Análise de Dados"
+            },
+            {
+              "en": "Data Science Fundamentals",
+              "pt": "Fundamentos de Ciência de Dados"
+            },
+            {
+              "en": "Intermediate Python",
+              "pt": "Python Intermediário"
+            }
+          ],
+          "gallery": [
+            {
+              "name": {
+                "pt": "Certificado",
+                "en": "Certificate"
+              },
+              "path": "/certificates/658c8a0909a06bebdd095099-certificate.png"
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "SCRUMstudy",
+      "websiteUrl": "https://www.scrumstudy.com",
+      "logoUrl": "/organizations/scrumStudy.png",
+      "certifications": [
+        {
+          "credentialId": "1066511",
+          "title": {
+            "en": "Scrum Fundamentals Certified (SFC)",
+            "pt": "Certificação em Fundamentos de Scrum (SFC)"
+          },
+          "level": null,
+          "overview": {
+            "en": "Foundational certification in Scrum and Agile methodologies, demonstrating basic understanding of the Scrum framework and its fundamental practices.",
+            "pt": "Certificação introdutória em Scrum e metodologias ágeis, demonstrando conhecimentos fundamentais do framework Scrum e suas principais práticas."
+          },
+          "featured": true,
+          "featuredOrder": 3,
+          "description": {
+            "en": "Successfully passed the Scrum Fundamentals Certified (SFC) certification exam offered by SCRUMstudy. The certification validates foundational knowledge of the Scrum framework, including its principles, practices, methodology, and application in project delivery. Demonstrates an understanding of Agile methodologies and how Scrum supports iterative development, collaboration, and value delivery. Achieved on February 7, 2025, with lifetime validity.",
+            "pt": "Concluiu com sucesso o exame de certificação Scrum Fundamentals Certified (SFC), oferecido pela SCRUMstudy. A certificação valida conhecimentos fundamentais sobre o framework Scrum, incluindo seus princípios, práticas, metodologia e aplicação na entrega de projetos. Demonstra compreensão das metodologias ágeis e de como o Scrum contribui para o desenvolvimento iterativo, a colaboração e a geração de valor. Obtida em 7 de fevereiro de 2025, com validade vitalícia."
+          },
+          "issuerId": null,
+          "score": null,
+          "earnedAt": "2025-02-07",
+          "expiresAt": null,
+          "credentialUrl": "https://www.scrumstudy.com/certification/verify?number=1066511&type=SFC",
+          "skills": [
+            {
+              "en": "Scrum",
+              "pt": "Scrum"
+            },
+            {
+              "en": "Agile Methodology",
+              "pt": "Metodologia Ágil"
+            },
+            {
+              "en": "Scrum Framework",
+              "pt": "Framework Scrum"
+            },
+            {
+              "en": "Scrum Practices",
+              "pt": "Práticas Scrum"
+            },
+            {
+              "en": "Project Delivery",
+              "pt": "Entrega de Projetos"
+            },
+            {
+              "en": "Agile Project Management",
+              "pt": "Gerenciamento Ágil de Projetos"
+            }
+          ],
+          "gallery": [
+            {
+              "name": {
+                "pt": "Certificado",
+                "en": "Certificate"
+              },
+              "path": "/certificates/1066511-certificate.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fundação Bradesco",
+      "websiteUrl": "https://www.ev.org.br",
+      "logoUrl": "/organizations/bradesco.png",
+      "certifications": [
+        {
+          "credentialId": "FFBB4008-0BC4-4655-BB76-7AEB76CBEA8C",
+          "title": {
+            "en": "Business Communication",
+            "pt": "Comunicação Empresarial"
+          },
+          "level": null,
+          "overview": {
+            "en": "Online training in Business Communication, successfully completed with 90% achievement.",
+            "pt": "Formação on-line em Comunicação Empresarial, concluída com aprovação e 90% de aproveitamento."
+          },
+          "featured": true,
+          "featuredOrder": 4,
+          "description": {
+            "en": "Successfully completed the Business Communication course offered by Fundação Bradesco through its Virtual School platform. The training focused on business communication concepts and professional communication practices. Successfully passed the course with 90% achievement on October 8, 2023.",
+            "pt": "Concluiu com sucesso o curso de Comunicação Empresarial, oferecido pela Fundação Bradesco por meio da plataforma Escola Virtual. A formação abordou conceitos de comunicação empresarial e práticas de comunicação no ambiente profissional. Foi aprovado em 8 de outubro de 2023, com 90% de aproveitamento."
+          },
+          "issuerId": null,
+          "score": "90%",
+          "earnedAt": "2023-10-08",
+          "expiresAt": null,
+          "credentialUrl": "https://www.ev.org.br/validar-certificado",
+          "skills": [
+            {
+              "en": "Business Communication",
+              "pt": "Comunicação Empresarial"
+            },
+            {
+              "en": "Professional Communication",
+              "pt": "Comunicação Profissional"
+            },
+            {
+              "en": "Written Communication",
+              "pt": "Comunicação Escrita"
+            },
+            {
+              "en": "Organizational Communication",
+              "pt": "Comunicação Organizacional"
+            }
+          ],
+          "gallery": [
+            {
+              "name": {
+                "pt": "Certificado",
+                "en": "Certificate"
+              },
+              "path": "/certificates/FFBB4008-0BC4-4655-BB76-7AEB76CBEA8C-certificate.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

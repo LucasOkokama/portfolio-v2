@@ -83,52 +83,34 @@ export function ExperienceCard({ locale, experience, onDetails }: Props) {
         <div className={cn('flex flex-col gap-4', 'px-6 py-4')}>
           <div className={cn('flex justify-between gap-6')}>
             <div className={cn('flex gap-4')}>
-              {experience.logo && (
+              {experience.logoUrl && (
                 <div
                   className={cn(
+                    'h-fit',
                     'shrink-0',
                     'rounded-lg border',
                     'opacity-85',
                     'border-neutral-900/10 dark:border-neutral-100/10',
                     'bg-neutral-900/5 dark:bg-neutral-100/5',
-                    experience.website && 'cursor-pointer',
-                    experience.website &&
-                      'transition-opacity hover:opacity-100',
+                    'cursor-pointer',
+                    'transition-opacity hover:opacity-100',
                   )}
                 >
-                  {experience.website ? (
-                    <a
-                      href={experience.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        'block',
-                        'h-14 w-14',
-                        'rounded-lg',
-                        'p-1.5',
-                      )}
-                    >
-                      <AsyncRenderImage
-                        src={experience.logo}
-                        alt=""
-                        width={200}
-                        height={200}
-                        locale={locale}
-                        compactFallback
-                      />
-                    </a>
-                  ) : (
-                    <div className={cn('h-14 w-14', 'rounded-lg', 'p-1.5')}>
-                      <AsyncRenderImage
-                        src={experience.logo}
-                        alt=""
-                        width={200}
-                        height={200}
-                        locale={locale}
-                        compactFallback
-                      />
-                    </div>
-                  )}
+                  <a
+                    href={experience.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn('block', 'h-14 w-14', 'rounded-lg', 'p-1.5')}
+                  >
+                    <AsyncRenderImage
+                      src={experience.logoUrl}
+                      alt=""
+                      width={200}
+                      height={200}
+                      locale={locale}
+                      compactFallback
+                    />
+                  </a>
                 </div>
               )}
 
@@ -138,8 +120,8 @@ export function ExperienceCard({ locale, experience, onDetails }: Props) {
                   className={cn('text-lg font-semibold')}
                 />
 
-                {experience.website ? (
-                  <ExternalLink href={experience.website}>
+                {experience.websiteUrl ? (
+                  <ExternalLink href={experience.websiteUrl}>
                     {experience.organization}
                   </ExternalLink>
                 ) : (
@@ -147,6 +129,7 @@ export function ExperienceCard({ locale, experience, onDetails }: Props) {
                 )}
               </div>
             </div>
+
             <button
               className={cn(
                 'group self-start',

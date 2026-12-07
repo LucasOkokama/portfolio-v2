@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Reference to the JSON Schema used to validate this file."
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "object",
+          "properties": {
+            "pt": { "type": "string" },
+            "en": { "type": "string" }
+          },
+          "required": ["pt", "en"],
+          "additionalProperties": false
+        },
+        "command": { "type": "string", "minLength": 1 }
+      },
+      "required": ["title", "command"],
+      "additionalProperties": false
+    },
+    "providers": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "websiteUrl": { "type": "string", "format": "uri" },
+          "logoUrl": {
+            "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }]
+          },
+          "certifications": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "credentialId": { "type": "string", "minLength": 1 },
+                    "title": {
+                      "type": "object",
+                      "properties": {
+                        "pt": { "type": "string" },
+                        "en": { "type": "string" }
+                      },
+                      "required": ["pt", "en"],
+                      "additionalProperties": false
+                    },
+                    "level": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "pt": { "type": "string" },
+                            "en": { "type": "string" }
+                          },
+                          "required": ["pt", "en"],
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "overview": {
+                      "type": "object",
+                      "properties": {
+                        "pt": { "type": "string" },
+                        "en": { "type": "string" }
+                      },
+                      "required": ["pt", "en"],
+                      "additionalProperties": false
+                    },
+                    "description": {
+                      "type": "object",
+                      "properties": {
+                        "pt": { "type": "string" },
+                        "en": { "type": "string" }
+                      },
+                      "required": ["pt", "en"],
+                      "additionalProperties": false
+                    },
+                    "issuerId": {
+                      "anyOf": [
+                        { "type": "string", "enum": ["google"] },
+                        { "type": "null" }
+                      ]
+                    },
+                    "score": { "type": ["string", "null"] },
+                    "earnedAt": { "type": "string", "minLength": 1 },
+                    "expiresAt": {
+                      "anyOf": [
+                        { "type": "string", "minLength": 1 },
+                        { "type": "null" }
+                      ]
+                    },
+                    "credentialUrl": {
+                      "anyOf": [
+                        { "type": "string", "format": "uri" },
+                        { "type": "null" }
+                      ]
+                    },
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pt": { "type": "string" },
+                          "en": { "type": "string" }
+                        },
+                        "required": ["pt", "en"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "gallery": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "object",
+                            "properties": {
+                              "pt": { "type": "string" },
+                              "en": { "type": "string" }
+                            },
+                            "required": ["pt", "en"],
+                            "additionalProperties": false
+                          },
+                          "path": { "type": "string", "minLength": 1 }
+                        },
+                        "required": ["name", "path"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "featured": { "type": "boolean", "const": true },
+                    "featuredOrder": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "credentialId",
+                    "title",
+                    "level",
+                    "overview",
+                    "description",
+                    "issuerId",
+                    "score",
+                    "earnedAt",
+                    "expiresAt",
+                    "credentialUrl",
+                    "skills",
+                    "gallery",
+                    "featured",
+                    "featuredOrder"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "credentialId": { "type": "string", "minLength": 1 },
+                    "title": {
+                      "type": "object",
+                      "properties": {
+                        "pt": { "type": "string" },
+                        "en": { "type": "string" }
+                      },
+                      "required": ["pt", "en"],
+                      "additionalProperties": false
+                    },
+                    "level": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "pt": { "type": "string" },
+                            "en": { "type": "string" }
+                          },
+                          "required": ["pt", "en"],
+                          "additionalProperties": false
+                        },
+                        { "type": "null" }
+                      ]
+                    },
+                    "overview": {
+                      "type": "object",
+                      "properties": {
+                        "pt": { "type": "string" },
+                        "en": { "type": "string" }
+                      },
+                      "required": ["pt", "en"],
+                      "additionalProperties": false
+                    },
+                    "description": {
+                      "type": "object",
+                      "properties": {
+                        "pt": { "type": "string" },
+                        "en": { "type": "string" }
+                      },
+                      "required": ["pt", "en"],
+                      "additionalProperties": false
+                    },
+                    "issuerId": {
+                      "anyOf": [
+                        { "type": "string", "enum": ["google"] },
+                        { "type": "null" }
+                      ]
+                    },
+                    "score": { "type": ["string", "null"] },
+                    "earnedAt": { "type": "string", "minLength": 1 },
+                    "expiresAt": {
+                      "anyOf": [
+                        { "type": "string", "minLength": 1 },
+                        { "type": "null" }
+                      ]
+                    },
+                    "credentialUrl": {
+                      "anyOf": [
+                        { "type": "string", "format": "uri" },
+                        { "type": "null" }
+                      ]
+                    },
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pt": { "type": "string" },
+                          "en": { "type": "string" }
+                        },
+                        "required": ["pt", "en"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "gallery": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "object",
+                            "properties": {
+                              "pt": { "type": "string" },
+                              "en": { "type": "string" }
+                            },
+                            "required": ["pt", "en"],
+                            "additionalProperties": false
+                          },
+                          "path": { "type": "string", "minLength": 1 }
+                        },
+                        "required": ["name", "path"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "featured": { "type": "boolean", "const": false },
+                    "featuredOrder": { "type": "null" }
+                  },
+                  "required": [
+                    "credentialId",
+                    "title",
+                    "level",
+                    "overview",
+                    "description",
+                    "issuerId",
+                    "score",
+                    "earnedAt",
+                    "expiresAt",
+                    "credentialUrl",
+                    "skills",
+                    "gallery",
+                    "featured",
+                    "featuredOrder"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": ["name", "websiteUrl", "logoUrl", "certifications"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["section", "providers"],
+  "additionalProperties": false
+}

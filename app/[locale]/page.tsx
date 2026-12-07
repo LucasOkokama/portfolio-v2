@@ -1,5 +1,6 @@
 import { Section } from '@/components/layouts/Section/Section';
 import { SectionAboutMe } from '@/components/sections/SectionAboutMe/SectionAboutMe';
+import { SectionCertifications } from '@/components/sections/SectionCertifications/SectionCertifications';
 import { SectionJourney } from '@/components/sections/SectionJourney/SectionJourney';
 import { SectionProjects } from '@/components/sections/SectionProjects/SectionProjects';
 import { SectionTechnology } from '@/components/sections/SectionTechnology/SectionTechnology';
@@ -28,9 +29,7 @@ export default async function HomePage({ params }: Props) {
 
       <SectionJourney locale={locale} />
 
-      <Section title="Certificates" command=">_ openssl x509 -noout -dates">
-        <div>123</div>
-      </Section>
+      <SectionCertifications locale={locale} />
 
       <Section title="Statistics" command="$ metricsctl stats --summary">
         <div>123</div>

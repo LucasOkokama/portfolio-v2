@@ -149,9 +149,9 @@ function ExperienceTimeline({ items, locale }: ExperienceTimelineProps) {
 
 type Props = {
   locale: ILocale;
+  experienceIndex: number;
   experience: IExperience | null;
   experienceType: IExperienceType | null;
-  experienceIndex: number;
   open: boolean;
   isNavigationDisabled: boolean;
   onOpenChange: (open: boolean) => void;
@@ -312,9 +312,9 @@ export function ExperienceDetails({
                     title={tExperienceDetails('linkedin')}
                     icon={<logosIcons.linkedin width={SIZE} height={SIZE} />}
                     value={
-                      experience?.linkedIn ? (
-                        <ExternalLink href={experience.linkedIn}>
-                          {formatUrl(experience.linkedIn)}
+                      experience?.linkedInUrl ? (
+                        <ExternalLink href={experience.linkedInUrl}>
+                          {formatUrl(experience.linkedInUrl)}
                         </ExternalLink>
                       ) : (
                         EMPTY_VALUE
@@ -326,9 +326,9 @@ export function ExperienceDetails({
                     title={tExperienceDetails('website')}
                     icon={<uiIcons.globe width={SIZE} height={SIZE} />}
                     value={
-                      experience?.website ? (
-                        <ExternalLink href={experience.website}>
-                          {formatUrl(experience.website)}
+                      experience?.websiteUrl ? (
+                        <ExternalLink href={experience.websiteUrl}>
+                          {formatUrl(experience.websiteUrl)}
                         </ExternalLink>
                       ) : (
                         EMPTY_VALUE

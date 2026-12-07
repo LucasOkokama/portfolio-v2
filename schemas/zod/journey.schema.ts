@@ -40,14 +40,14 @@ const experienceTimelineItemSchema = z.object({
 
 const experienceSchema = z.object({
   organization: z.string().min(1),
-  logo: z.string().nullable(),
+  logoUrl: z.string().nullable(),
   overview: localizedTextSchema,
   description: localizedTextSchema,
   technologies: z.array(experienceTechnologySchema).min(1),
   location: z.string().min(1),
   participationMode: participationModeSchema,
-  linkedIn: z.url().nullable(),
-  website: z.url().nullable(),
+  linkedInUrl: z.url(),
+  websiteUrl: z.url(),
   additionalInformations: z.array(experienceAdditionalInformationsItemSchema),
   experienceTimeline: z.array(experienceTimelineItemSchema).min(1),
 });

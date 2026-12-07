@@ -4,7 +4,7 @@
   "experiences": [
     {
       "organization": "Aubank Serviços",
-      "logo": "/organizations/autbank.png",
+      "logoUrl": "/organizations/autbank.png",
       "overview": {
         "en": "Professional frontend development experience building and maintaining internal systems using React, TypeScript, and JavaScript, with experience in REST API integration, visual modernization of legacy systems, and AI-assisted development.",
         "pt": "Experiência profissional em desenvolvimento frontend, criando e mantendo sistemas internos com React, TypeScript e JavaScript, incluindo integração com APIs REST, modernização visual de sistemas legados e desenvolvimento apoiado por IA."
@@ -31,8 +31,8 @@
       ],
       "location": "São Paulo, Brazil",
       "participationMode": "hybrid",
-      "linkedIn": "https://br.linkedin.com/company/autbank---projetos-e-consultoria-ltda",
-      "website": "https://autbank.gupy.io",
+      "linkedInUrl": "https://br.linkedin.com/company/autbank---projetos-e-consultoria-ltda",
+      "websiteUrl": "https://autbank.gupy.io",
       "additionalInformations": [],
       "experienceTimeline": [
         {

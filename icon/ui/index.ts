@@ -15,13 +15,16 @@ import CheckIcon from './bi--check.svg';
 import InfoSquareFilledIcon from './bi--info-square-fill.svg';
 import BrushIcon from './boxicons--brush-filled.svg';
 import LayoutIcon from './boxicons--layout-filled.svg';
+import LockIcon from './boxicons--lock-filled.svg';
 import ServerIcon from './boxicons--server-filled.svg';
 import SpannerIcon from './boxicons--spanner-filled.svg';
 import ImageNotFoundIcon from './carbon--no-image.svg';
 import CloseIcon from './ci--close-md.svg';
 import ExternalLinkIcon from './ci--external-link.svg';
 import BrainIcon from './coolicons--brain-fill-round.svg';
+import ChevronDoubleUpIcon from './coolicons--chevron-double-up.svg';
 import ClockIcon from './coolicons--clock-4-fill.svg';
+import CopyIcon from './coolicons--copy-fill-sharp.svg';
 import GlobeIcon from './coolicons--globe-fill.svg';
 import GraduationCapIcon from './coolicons--graduation-cap-fill.svg';
 import HashIcon from './coolicons--hash-bulk-round.svg';
@@ -31,6 +34,7 @@ import MoonIcon from './eva--moon-fill.svg';
 import SunIcon from './eva--sun-fill.svg';
 import GearIcon from './fa6-solid--gear.svg';
 import CalendarIcon from './garden--calendar-fill-20.svg';
+import EyeIcon from './garden--eye-fill-12.svg';
 import ReloadIcon from './garden--reload-fill-16.svg';
 import DesktopComputerIcon from './heroicons-solid--desktop-computer.svg';
 import FullscreenIcon from './keyline-icons--fullscreen-fill.svg';
@@ -40,6 +44,7 @@ import LabelIcon from './material-symbols-light--label-rounded.svg';
 import CopyrightIcon from './mingcute--copyright-fill.svg';
 import GitBranchIcon from './mingcute--git-branch-fill.svg';
 import StarIcon from './octicon--star-fill-16.svg';
+import HourglassIcon from './ph--hourglass-fill.svg';
 import AwardIcon from './tabler--award-filled.svg';
 
 export const uiIcons = {
@@ -54,23 +59,28 @@ export const uiIcons = {
   [iconNames.ui.caretLeft]: CaretLeftIcon,
   [iconNames.ui.caretRight]: CaretRightIcon,
   [iconNames.ui.check]: CheckIcon,
+  [iconNames.ui.chevronDoubleUp]: ChevronDoubleUpIcon,
   [iconNames.ui.chevronLeft]: ChevronLeftIcon,
   [iconNames.ui.chevronRight]: ChevronRightIcon,
   [iconNames.ui.clock]: ClockIcon,
   [iconNames.ui.close]: CloseIcon,
+  [iconNames.ui.copy]: CopyIcon,
   [iconNames.ui.copyright]: CopyrightIcon,
   [iconNames.ui.desktopComputer]: DesktopComputerIcon,
   [iconNames.ui.externalLink]: ExternalLinkIcon,
+  [iconNames.ui.eye]: EyeIcon,
   [iconNames.ui.fullscreen]: FullscreenIcon,
   [iconNames.ui.gear]: GearIcon,
   [iconNames.ui.gitBranch]: GitBranchIcon,
   [iconNames.ui.globe]: GlobeIcon,
   [iconNames.ui.graduationCap]: GraduationCapIcon,
   [iconNames.ui.hash]: HashIcon,
+  [iconNames.ui.hourglass]: HourglassIcon,
   [iconNames.ui.imageNotFound]: ImageNotFoundIcon,
   [iconNames.ui.infoSquareFilled]: InfoSquareFilledIcon,
   [iconNames.ui.label]: LabelIcon,
   [iconNames.ui.layout]: LayoutIcon,
+  [iconNames.ui.lock]: LockIcon,
   [iconNames.ui.moon]: MoonIcon,
   [iconNames.ui.pencil]: PencilIcon,
   [iconNames.ui.pin]: PinIcon,

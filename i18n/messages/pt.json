@@ -2,6 +2,8 @@
   "modal": {
     "close": "Fechar"
   },
+  "copy": "Copiar",
+  "copied": "Copiado!",
   "mainmenu": {
     "projects": "Projetos",
     "journey": "Experiências",
@@ -61,5 +63,20 @@
     "description": "Descrição",
     "technologies": "Tecnologias",
     "experience": "Experiência"
+  },
+  "certificationDetails": {
+    "title": "Detalhes da Certificação",
+    "description": "Descrição",
+    "credentialId": "ID da Credencial",
+    "provider": "Provedor",
+    "issuer": "Emissor",
+    "level": "Nível",
+    "score": "Pontuação",
+    "earned": "Conquistado em",
+    "expiration": "Expiração",
+    "skills": "Habilidades",
+    "gallery": "Galeria",
+    "certifications": "Certificados",
+    "open": "Abrir Certificado"
   }
 }

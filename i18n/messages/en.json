@@ -2,6 +2,8 @@
   "modal": {
     "close": "Close"
   },
+  "copy": "Copy",
+  "copied": "Copied!",
   "mainmenu": {
     "projects": "Projects",
     "journey": "Journey",
@@ -63,5 +65,20 @@
     "technologies": "Technologies",
     "close": "Close",
     "experience": "Experience"
+  },
+  "certificationDetails": {
+    "title": "Certification Details",
+    "description": "Description",
+    "credentialId": "Credential ID",
+    "provider": "Provider",
+    "issuer": "Issuer",
+    "level": "Level",
+    "score": "Score",
+    "earned": "Earned",
+    "expiration": "Expiration",
+    "skills": "Skills",
+    "gallery": "Gallery",
+    "certifications": "Certifications",
+    "open": "Open Certificate"
   }
 }

@@ -4,7 +4,7 @@
   "experiences": [
     {
       "organization": "Fatec Ipiranga - Pastor Enéas Tognini",
-      "logo": null,
+      "logoUrl": null,
       "overview": {
         "pt": "Graduação híbrida de 3 anos focada em desenvolvimento de software, bancos de dados, análise de sistemas e infraestrutura de TI, integrando tecnologia e negócios.",
         "en": "A hybrid 3-year degree focused on software development, database management, systems analysis, and IT infrastructure, combining technical and business knowledge."
@@ -34,8 +34,8 @@
       ],
       "location": "São Paulo, Brazil",
       "participationMode": "presential",
-      "linkedIn": "https://br.linkedin.com/school/fatec-ipiranga-pastor-eneas-tognini",
-      "website": "https://fatecipiranga.cps.sp.gov.br",
+      "linkedInUrl": "https://br.linkedin.com/school/fatec-ipiranga-pastor-eneas-tognini",
+      "websiteUrl": "https://fatecipiranga.cps.sp.gov.br",
       "additionalInformations": [
         {
           "title": {
@@ -81,7 +81,7 @@
     },
     {
       "organization": "Etec Parque Belém",
-      "logo": null,
+      "logoUrl": null,
       "overview": {
         "en": "A technical high school program combining general secondary education with professional training in software development, programming, databases, and systems analysis.",
         "pt": "Ensino médio integrado à formação técnica em desenvolvimento de software, programação, bancos de dados e análise de sistemas."
@@ -101,8 +101,8 @@
       ],
       "location": "São Paulo, Brazil",
       "participationMode": "presential",
-      "linkedIn": "https://br.linkedin.com/school/etec-parque-bel%C3%A9m/",
-      "website": "https://etecparquebelem.cps.sp.gov.br",
+      "linkedInUrl": "https://br.linkedin.com/school/etec-parque-bel%C3%A9m/",
+      "websiteUrl": "https://etecparquebelem.cps.sp.gov.br",
       "additionalInformations": [],
       "experienceTimeline": [
         {
